@@ -174,6 +174,7 @@ members = [
     "testing/testing-utils",
     "testing/runner",
     "crates/tracing-otlp",
+    "crates/morph-precompile-interfaces"
 ]
 default-members = ["bin/reth"]
 exclude = ["docs/cli"]
@@ -459,6 +460,8 @@ reth-trie-sparse-parallel = { path = "crates/trie/sparse-parallel" }
 reth-zstd-compressors = { path = "crates/storage/zstd-compressors", default-features = false }
 reth-ress-protocol = { path = "crates/ress/protocol" }
 reth-ress-provider = { path = "crates/ress/provider" }
+
+morph-precompile-interfaces = { path = "crates/morph-precompile-interfaces" }
 
 # revm
 revm = { version = "29.0.1", default-features = false }
