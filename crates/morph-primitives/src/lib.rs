@@ -20,15 +20,15 @@ pub enum BlockType {
 impl From<u8> for BlockType {
     fn from(value: u8) -> Self {
         match value {
-            1 => BlockType::Core,
-            _ => BlockType::Evm,
+            1 => Self::Core,
+            _ => Self::Evm,
         }
     }
 }
 
 impl From<BlockType> for u8 {
     fn from(value: BlockType) -> Self {
-        value as u8
+        value as Self
     }
 }
 
@@ -46,7 +46,7 @@ pub struct UnifiedHeader {
 
 impl UnifiedHeader {
     /// Creates a new unified header with the given inner header and block type.
-    pub fn new(inner: Header, block_type: u8) -> Self {
+    pub const fn new(inner: Header, block_type: u8) -> Self {
         Self { inner, block_type }
     }
 
@@ -83,8 +83,8 @@ impl Default for UnifiedHeader {
 }
 
 // Implement AsRef<Self> for UnifiedHeader
-impl AsRef<UnifiedHeader> for UnifiedHeader {
-    fn as_ref(&self) -> &UnifiedHeader {
+impl AsRef<Self> for UnifiedHeader {
+    fn as_ref(&self) -> &Self {
         self
     }
 }
