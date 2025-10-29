@@ -1,0 +1,39 @@
+[package]
+name = "morph-primitives"
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Morph primitive types and traits"
+
+[lints]
+workspace = true
+
+[dependencies]
+# reth
+reth-primitives.workspace = true
+reth-primitives-traits.workspace = true
+
+# alloy
+alloy-consensus.workspace = true
+alloy-primitives.workspace = true
+alloy-rlp.workspace = true
+
+# misc
+serde = { workspace = true, features = ["derive"] }
+derive_more = { workspace = true, features = ["display", "from", "deref"] }
+
+[dev-dependencies]
+reth-primitives-traits = { workspace = true, features = ["test-utils"] }
+
+[features]
+default = ["std"]
+std = [
+    "reth-primitives/std",
+    "reth-primitives-traits/std",
+    "alloy-consensus/std",
+    "alloy-primitives/std",
+    "alloy-rlp/std",
+]

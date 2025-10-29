@@ -174,7 +174,9 @@ members = [
     "testing/testing-utils",
     "testing/runner",
     "crates/tracing-otlp",
-    "crates/morph-precompile-interfaces"
+    "crates/morph-precompile-interfaces",
+    "crates/morph-primitives",
+    "crates/morph-executor"
 ]
 default-members = ["bin/reth"]
 exclude = ["docs/cli"]
@@ -462,6 +464,8 @@ reth-ress-protocol = { path = "crates/ress/protocol" }
 reth-ress-provider = { path = "crates/ress/provider" }
 
 morph-precompile-interfaces = { path = "crates/morph-precompile-interfaces" }
+morph-primitives = { path = "crates/morph-primitives" }
+morph-executor = { path = "crates/morph-executor" }
 
 # revm
 revm = { version = "29.0.1", default-features = false }
