@@ -1,4 +1,4 @@
-//! Morph primitive types and traits.
+//! Base primitive types and traits.
 
 use alloy_consensus::{BlockBody, Header};
 use alloy_primitives::{Address, BlockNumber, Bloom, Bytes, Sealable, B256, U256};
@@ -7,7 +7,7 @@ use reth_primitives::TransactionSigned;
 use reth_primitives_traits::{block::SealedBlock, InMemorySize};
 use serde::{Deserialize, Serialize};
 
-/// Block type discriminator for Morph unified blocks
+/// Block type discriminator for unified blocks
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum BlockType {
@@ -34,7 +34,7 @@ impl From<BlockType> for u8 {
 
 /// Unified header that wraps standard Ethereum header with additional block type field.
 ///
-/// This allows Morph to distinguish between EVM blocks (standard Ethereum transactions)
+/// This allows distinguishing between EVM blocks (standard Ethereum transactions)
 /// and Core blocks (order book operations) at the header level.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct UnifiedHeader {
@@ -244,14 +244,14 @@ pub type SealedUnifiedBlock = SealedBlock<UnifiedBlock>;
 /// Type alias for recovered unified block (with recovered senders)
 pub type RecoveredUnifiedBlock = reth_primitives_traits::block::RecoveredBlock<UnifiedBlock>;
 
-/// Morph node primitives
+/// Base node primitives
 ///
-/// This struct defines the primitive types used throughout the Morph execution layer.
+/// This struct defines the primitive types used throughout the execution layer.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 #[non_exhaustive]
-pub struct MorphPrimitives;
+pub struct BasePrimitives;
 
-impl reth_primitives_traits::NodePrimitives for MorphPrimitives {
+impl reth_primitives_traits::NodePrimitives for BasePrimitives {
     type Block = UnifiedBlock;
     type BlockHeader = UnifiedHeader;
     type BlockBody = UnifiedBlockBody;
