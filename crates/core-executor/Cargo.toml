@@ -1,0 +1,31 @@
+[package]
+name = "core-executor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Alloy dependencies
+alloy-consensus.workspace = true
+alloy-primitives.workspace = true
+alloy-eips.workspace = true
+alloy-evm.workspace = true
+
+# Reth dependencies
+reth-primitives.workspace = true
+reth-primitives-traits.workspace = true
+reth-execution-types.workspace = true
+
+# Revm dependencies
+revm.workspace = true
+
+# Base dependencies
+precompile-interfaces.workspace = true
+base-primitives.workspace = true
+
+# Error handling
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+[dev-dependencies]
