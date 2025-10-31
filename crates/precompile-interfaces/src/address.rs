@@ -1,4 +1,4 @@
-//! Precompile contract addresses for Morph Core commands
+//! Precompile contract addresses
 
 use alloy_primitives::Address;
 

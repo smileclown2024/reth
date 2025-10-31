@@ -9,7 +9,7 @@ sol! {
     /// accessed via the generated call structs:
     ///
     /// ```rust
-    /// use morph_precompile_interfaces::order::IOrderPrecompile;
+    /// use precompile_interfaces::order::IOrderPrecompile;
     /// use alloy_sol_types::SolCall;
     ///
     /// // Access function selectors (4-byte hashes)
